@@ -1,0 +1,91 @@
+{
+  "pluginAlias": "MartecFan",
+  "pluginType": "platform",
+  "singular": true,
+  "customUi": true,
+  "headerDisplay": "Fans are normally added from the page above (pair a new one, fetch from Tuya, or import from fanctl). These are the same settings, for editing by hand.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Martec Fans"
+      },
+      "fans": {
+        "title": "Fans",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string",
+              "required": true,
+              "placeholder": "Bedroom Fan"
+            },
+            "ip": {
+              "title": "IP address",
+              "type": "string",
+              "format": "ipv4",
+              "description": "Give the fan a fixed address in your router so this stays right."
+            },
+            "id": {
+              "title": "Device ID",
+              "type": "string",
+              "required": true
+            },
+            "key": {
+              "title": "Local key (16 characters)",
+              "type": "string",
+              "required": true,
+              "description": "Issued by Tuya when the fan is paired. It changes if the fan is paired again."
+            },
+            "version": {
+              "title": "Protocol version",
+              "type": "string",
+              "default": "3.5",
+              "enum": ["3.3", "3.4", "3.5"]
+            },
+            "uuid": {
+              "title": "Module serial (uuid)",
+              "type": "string",
+              "description": "Filled in when the fan is paired or fetched from Tuya. It keeps the fan the same accessory in HomeKit if it is ever paired again."
+            },
+            "model": {
+              "title": "Model shown in HomeKit",
+              "type": "string",
+              "placeholder": "Metro DC"
+            },
+            "port": {
+              "title": "Port",
+              "type": "integer",
+              "placeholder": 6668
+            },
+            "dps": {
+              "title": "Data points",
+              "description": "Leave empty for a Martec Metro DC. Otherwise: the number of the data point behind each control, as `fanctl status` lists them.",
+              "type": "object",
+              "properties": {
+                "power": { "title": "Fan on/off", "type": "string", "placeholder": "1" },
+                "speed": { "title": "Fan speed", "type": "string", "placeholder": "3" },
+                "speedMax": { "title": "Number of speeds", "type": "integer", "placeholder": 6 },
+                "direction": { "title": "Fan direction", "type": "string", "placeholder": "8" },
+                "forward": { "title": "Value meaning forward (summer)", "type": "string", "placeholder": "forward" },
+                "reverse": { "title": "Value meaning reverse (winter)", "type": "string", "placeholder": "reverse" },
+                "light": { "title": "Light on/off", "type": "string", "placeholder": "15" },
+                "brightness": { "title": "Light brightness", "type": "string", "placeholder": "16" },
+                "brightnessMin": { "title": "Brightness minimum", "type": "integer", "placeholder": 1 },
+                "brightnessMax": { "title": "Brightness maximum", "type": "integer", "placeholder": 100 },
+                "colorTemp": { "title": "Light colour temperature", "type": "string", "placeholder": "17" },
+                "colorTempMin": { "title": "Colour temperature minimum", "type": "integer", "placeholder": 0 },
+                "colorTempMax": { "title": "Colour temperature maximum", "type": "integer", "placeholder": 100 },
+                "colorTempReversed": { "title": "Warm and cool are swapped in the Home app", "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

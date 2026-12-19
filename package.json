@@ -1,0 +1,47 @@
+{
+  "name": "homebridge-martec-fan",
+  "displayName": "Martec Fan (local)",
+  "version": "1.0.0",
+  "description": "LAN-only HomeKit control of Tuya-based Martec ceiling fans, with app-free pairing from the Homebridge UI or the fanctl command. No cloud in daily use, no dependencies.",
+  "main": "index.js",
+  "bin": {
+    "fanctl": "bin/fanctl.js"
+  },
+  "private": true,
+  "license": "MIT",
+  "author": "Alan Stephensen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/astephensen/homebridge-martec-fan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/astephensen/homebridge-martec-fan/issues"
+  },
+  "homepage": "https://github.com/astephensen/homebridge-martec-fan#readme",
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "homekit",
+    "tuya",
+    "martec",
+    "ceiling-fan"
+  ],
+  "scripts": {
+    "test": "node test/selftest.js",
+    "rig": "node test/rig.js"
+  },
+  "engines": {
+    "homebridge": "^1.6.0 || ^2.0.0",
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "index.js",
+    "config.schema.json",
+    "fan.example.ini",
+    "bin",
+    "lib",
+    "homebridge-ui",
+    "test"
+  ],
+  "dependencies": {}
+}

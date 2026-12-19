@@ -1,0 +1,91 @@
+<!-- The plugin's settings page. The Homebridge UI wraps this fragment in a page
+     of its own, adds its stylesheets (Bootstrap) and the `homebridge` object. -->
+<style>
+  #mf {
+    --mf-line: rgba(128, 128, 128, 0.35);
+    --mf-soft: rgba(128, 128, 128, 0.10);
+    --mf-muted: rgba(128, 128, 128, 1);
+    --mf-good: #2e9e5b;
+    --mf-bad: #d9534f;
+    --mf-warn: #c98a00;
+    padding: 2px 2px 14px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  #mf h5 { font-size: 1.1rem; margin: 0; }
+  #mf h6 { font-size: 1rem; font-weight: 600; margin: 0 0 10px; }
+  #mf p { margin: 0 0 10px; }
+  #mf .mf-muted { color: var(--mf-muted); }
+  #mf .mf-small { font-size: 0.85rem; }
+  #mf .mf-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  #mf .mf-empty { border: 1px dashed var(--mf-line); border-radius: 10px; padding: 18px; text-align: center; margin-bottom: 10px; }
+
+  #mf .mf-fan { border: 1px solid var(--mf-line); border-radius: 10px; padding: 12px 14px 10px; margin-bottom: 10px; }
+  #mf .mf-fan-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  #mf .mf-field { display: flex; flex-direction: column; flex: 1 1 150px; min-width: 0; }
+  #mf .mf-field > label, #mf .mf-label { font-size: 0.8rem; color: var(--mf-muted); margin: 0 0 2px; }
+  #mf .mf-fan-buttons { display: flex; gap: 6px; flex: 0 0 auto; }
+  #mf .mf-status { margin-top: 8px; font-size: 0.88rem; display: flex; gap: 7px; align-items: baseline; }
+  #mf .mf-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; background: var(--mf-muted); position: relative; top: -1px; }
+  #mf .mf-dot.ok { background: var(--mf-good); }
+  #mf .mf-dot.down { background: var(--mf-bad); }
+  #mf .mf-dot.busy { background: transparent; border: 2px solid var(--mf-muted); border-top-color: transparent; animation: mf-spin 0.8s linear infinite; top: 1px; }
+  @keyframes mf-spin { to { transform: rotate(360deg); } }
+  #mf details { margin-top: 6px; }
+  #mf details > summary { cursor: pointer; font-size: 0.85rem; color: var(--mf-muted); }
+  #mf dl.mf-facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 8px 0 2px; font-size: 0.85rem; }
+  #mf dl.mf-facts dt { font-weight: normal; color: var(--mf-muted); }
+  #mf dl.mf-facts dd { margin: 0; word-break: break-all; }
+  #mf code { font-size: 0.85em; }
+
+  #mf .mf-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  #mf .mf-panel { border: 1px solid var(--mf-line); border-radius: 10px; padding: 16px; margin-top: 12px; background: var(--mf-soft); }
+  #mf .mf-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+  #mf .mf-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  #mf ol.mf-how { padding-left: 1.3em; margin: 4px 0 12px; }
+  #mf ol.mf-how li { margin-bottom: 6px; }
+
+  #mf .mf-callout { border-left: 4px solid var(--mf-muted); background: var(--mf-soft); border-radius: 4px; padding: 9px 12px; margin: 0 0 12px; }
+  #mf .mf-callout.info { border-left-color: #3b82c4; }
+  #mf .mf-callout.good { border-left-color: var(--mf-good); }
+  #mf .mf-callout.warn { border-left-color: var(--mf-warn); }
+  #mf .mf-callout.bad { border-left-color: var(--mf-bad); }
+  #mf .mf-callout p:last-child { margin-bottom: 0; }
+
+  #mf ol.mf-steps { list-style: none; padding: 0; margin: 0 0 12px; }
+  #mf ol.mf-steps li { display: flex; gap: 10px; padding: 5px 0; align-items: baseline; }
+  #mf .mf-mark { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--mf-line); font-size: 11px; line-height: 14px; text-align: center; font-weight: 700; position: relative; top: 3px; }
+  #mf .mf-mark.done { border-color: var(--mf-good); background: var(--mf-good); color: #fff; }
+  #mf .mf-mark.failed { border-color: var(--mf-bad); background: var(--mf-bad); color: #fff; }
+  #mf .mf-mark.warning { border-color: var(--mf-warn); background: var(--mf-warn); color: #fff; }
+  #mf .mf-mark.active { border-color: #3b82c4; border-top-color: transparent; animation: mf-spin 0.8s linear infinite; }
+  #mf .mf-step-title.pending { color: var(--mf-muted); }
+  #mf .mf-step-detail { font-size: 0.85rem; color: var(--mf-muted); }
+  #mf pre.mf-log { font-size: 0.78rem; max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border: 1px solid var(--mf-line); border-radius: 6px; white-space: pre-wrap; }
+
+  #mf .mf-cand { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--mf-line); align-items: baseline; }
+  #mf .mf-cand:first-child { border-top: 0; }
+  #mf .mf-cand input { position: relative; top: 2px; margin: 0; }
+  #mf .mf-tag { display: inline-block; font-size: 0.75rem; padding: 0 7px; border-radius: 9px; border: 1px solid var(--mf-line); margin-left: 6px; white-space: nowrap; }
+  #mf .mf-tag.good { border-color: var(--mf-good); color: var(--mf-good); }
+  #mf .mf-tag.warn { border-color: var(--mf-warn); color: var(--mf-warn); }
+  #mf .mf-bar { height: 6px; border-radius: 3px; background: var(--mf-line); overflow: hidden; margin: 10px 0; }
+  #mf .mf-bar > div { height: 100%; background: #3b82c4; width: 0; transition: width 0.2s; }
+  #mf .mf-foot { margin-top: 16px; font-size: 0.85rem; }
+  #mf .mf-foot a { cursor: pointer; }
+  #mf textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; }
+
+  /* The Homebridge UI's dark theme leaves text boxes white inside a plugin's page. */
+  body.dark-mode #mf .form-control,
+  body.dark-mode #mf .form-select {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: var(--mf-line);
+    color: inherit;
+    color-scheme: dark;
+  }
+  body.dark-mode #mf .form-control::placeholder { color: rgba(255, 255, 255, 0.38); }
+  body.dark-mode #mf .form-check-input:not(:checked) { background-color: rgba(255, 255, 255, 0.07); border-color: var(--mf-line); }
+</style>
+
+<div id="mf"><p class="mf-muted">Loading…</p></div>
+<script src="app.js"></script>
